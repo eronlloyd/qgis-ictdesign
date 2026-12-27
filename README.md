@@ -1,9 +1,10 @@
 # ictdesign for QGIS
 
-> **Not taking contributions.** This is an earlier ictdesign.dev experiment and isn't maintained
-> right now, so pull requests won't be reviewed. Questions are welcome in the ictdesign
-> [Discussions](https://github.com/eronlloyd/ictdesign/discussions); the active projects are listed in
-> [governance](https://github.com/eronlloyd/ictdesign/blob/main/GOVERNANCE.md#repositories).
+> **In development.** This plugin is an active ictdesign.dev project, and still experimental: expect
+> its algorithms and layers to change. It isn't taking pull requests yet. Questions and ideas are
+> welcome in the ictdesign [Discussions](https://github.com/eronlloyd/ictdesign/discussions), and
+> [governance](https://github.com/eronlloyd/ictdesign/blob/main/GOVERNANCE.md#repositories) lists the
+> other projects.
 
 ## Overview
 
@@ -68,9 +69,11 @@ settings to see its updates.
 
 - QGIS 3.44 or newer. The code also takes the QGIS 4 (Qt 6) API; CI runs the tests on the
   `qgis/qgis` `ltr` and `latest` images.
-- **A separate Python 3.14 or newer with ictdesign installed.** ictdesign needs Python 3.14,
-  which QGIS does not ship, so the plugin runs it in its own interpreter and exchanges
-  features with it as JSON (`engine/client.py` in QGIS, `engine/runner.py` in that Python).
+- **A separate Python 3.14 or newer with ictdesign installed.** The plugin runs ictdesign in its
+  own interpreter and exchanges features with it as JSON (`engine/client.py` in QGIS,
+  `engine/runner.py` in that Python). It was built that way because ictdesign needed Python 3.14,
+  which QGIS doesn't ship. From version 0.6.1 ictdesign runs on Python 3.12, so a later version
+  of the plugin can run it inside QGIS.
   The FTTH design is on ictdesign's `release/0.7` branch until 0.7 is released:
 
   ```sh
